@@ -2,6 +2,53 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Backend (Habit Tracker API)
+
+This repo also includes a simple Node/Express/MongoDB backend for personal habit tracking.
+
+- **Entry point**: `backend/server.js`
+- **Tech**: Node.js, Express.js, MongoDB (Mongoose), REST API only
+- **Data models**:
+  - `Habit` – `{ name: string, createdAt: date }`
+  - `HabitProgress` – `{ habitId: ObjectId, dayIndex: number (0–27), completed: boolean }`
+
+### Backend API Endpoints
+
+- **Habits**
+  - `GET /api/habits` – return all habits
+  - `POST /api/habits` – create habit, body: `{ name }`
+  - `PUT /api/habits/:id` – update habit name, body: `{ name }`
+  - `DELETE /api/habits/:id` – delete habit and its progress
+
+- **Progress**
+  - `GET /api/progress` – return all habit progress records
+  - `POST /api/progress` – save or update progress, body: `{ habitId, dayIndex, completed }`
+
+Each habit can have only one progress record per `dayIndex` (0–27). POSTing to `/api/progress` overwrites any existing record for the same `habitId` + `dayIndex`.
+
+### Running the backend
+
+1. Install dependencies (from project root):
+
+   ```bash
+   npm install
+   ```
+
+2. Create a `.env` file in the project root (same level as `package.json`) with:
+
+   ```bash
+   MONGO_URI=mongodb://localhost:27017/habit_tracker
+   PORT=5000
+   ```
+
+3. Start the backend:
+
+   ```bash
+   npm run server
+   ```
+
+The backend is independent of the frontend; you can run it alone or alongside `npm start` for the React app.
+
 ## Available Scripts
 
 In the project directory, you can run:
